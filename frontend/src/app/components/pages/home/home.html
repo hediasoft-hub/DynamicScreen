@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span>Dynamic Screen Application</span>
+  <span class="spacer"></span>
+  <button mat-icon-button (click)="logout()" aria-label="Logout">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<div class="content">
+  <app-db-connection (connected)="onConnected()"></app-db-connection>
+  <div *ngIf="isConnected">
+    <app-db-explorer></app-db-explorer>
+  </div>
+</div>

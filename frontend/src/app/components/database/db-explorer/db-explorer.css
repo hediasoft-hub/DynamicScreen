@@ -1,0 +1,15 @@
+.explorer-container {
+  display: flex;
+  gap: 20px;
+}
+
+.tables-card, .columns-card {
+  flex: 1;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}

@@ -1,0 +1,42 @@
+<div class="explorer-container">
+  <mat-card class="tables-card">
+    <mat-card-header>
+      <mat-card-title>Tables</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ng-container *ngIf="tables$ | async as tables; else loading">
+        <mat-selection-list #tableList (selectionChange)="onTableSelect(tableList.selectedOptions.selected[0]?.value)">
+          <mat-list-option *ngFor="let table of tables" [value]="table">
+            {{ table }}
+          </mat-list-option>
+        </mat-selection-list>
+      </ng-container>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="columns-card" *ngIf="selectedTable">
+    <mat-card-header>
+      <mat-card-title>Columns for {{ selectedTable }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <ng-container *ngIf="columns$ | async as columns; else loading">
+        <ul>
+          <li *ngFor="let column of columns">
+            {{ column.name }} ({{ column.type }})
+          </li>
+        </ul>
+      </ng-container>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div *ngIf="selectedTable" class="data-table-section">
+  <h2>Data for {{ selectedTable }}</h2>
+  <app-data-table [tableName]="selectedTable"></app-data-table>
+</div>
+
+<ng-template #loading>
+  <div class="spinner-container">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+</ng-template>
